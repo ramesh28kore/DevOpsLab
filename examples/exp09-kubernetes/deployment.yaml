@@ -1,0 +1,37 @@
+# Exercise 9 - Deployment for the TechFest registration app
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: techfest-app
+  labels:
+    app: techfest
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: techfest
+  template:
+    metadata:
+      labels:
+        app: techfest
+    spec:
+      containers:
+        - name: techfest
+          image: techfest-app:1.0
+          imagePullPolicy: IfNotPresent     # use the image loaded into Minikube
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_VERSION
+              value: "1.0"
+          resources:
+            requests: { cpu: "100m", memory: "64Mi" }
+            limits:   { cpu: "250m", memory: "128Mi" }
+          readinessProbe:
+            httpGet: { path: /health, port: 5000 }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /health, port: 5000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10

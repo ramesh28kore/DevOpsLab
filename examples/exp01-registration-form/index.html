@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest 2026 - Event Registration</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f2f5fa; margin: 0; padding: 24px; }
+    .card { max-width: 520px; margin: auto; background: #fff; padding: 24px 28px; border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .08); }
+    h1 { margin-top: 0; font-size: 24px; color: #1f5fd1; }
+    label { display: block; margin-top: 14px; font-weight: bold; }
+    input, select, textarea { width: 100%; padding: 9px; margin-top: 5px; border: 1px solid #c8cfdb;
+            border-radius: 6px; font-size: 15px; box-sizing: border-box; }
+    .inline label { display: inline; font-weight: normal; margin-right: 12px; }
+    .inline input { width: auto; }
+    button { margin-top: 20px; width: 100%; padding: 11px; background: #1f5fd1; color: #fff; border: 0;
+             border-radius: 6px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #174aa6; }
+    .error { color: #c62828; font-size: 13px; min-height: 16px; }
+    #message { margin-top: 16px; padding: 10px; border-radius: 6px; display: none; }
+    #message.ok { display: block; background: #e4f5ec; color: #157a4a; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>TechFest 2026 Registration</h1>
+    <form id="regForm" novalidate>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="e.g. Rama" required minlength="3">
+      <div class="error" id="nameError"></div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="rama@example.com" required>
+      <div class="error" id="emailError"></div>
+
+      <label for="phone">Mobile Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="10-digit number" required pattern="[6-9][0-9]{9}">
+      <div class="error" id="phoneError"></div>
+
+      <label for="event">Event</label>
+      <select id="event" name="event" required>
+        <option value="">-- Select an event --</option>
+        <option>Hackathon</option>
+        <option>Paper Presentation</option>
+        <option>Code Debugging</option>
+        <option>Technical Quiz</option>
+      </select>
+      <div class="error" id="eventError"></div>
+
+      <label>Year of Study</label>
+      <div class="inline">
+        <input type="radio" id="y2" name="year" value="II" checked><label for="y2">II</label>
+        <input type="radio" id="y3" name="year" value="III"><label for="y3">III</label>
+        <input type="radio" id="y4" name="year" value="IV"><label for="y4">IV</label>
+      </div>
+
+      <label for="comments">Comments (optional)</label>
+      <textarea id="comments" name="comments" rows="3"></textarea>
+
+      <button type="submit" id="submitBtn">Register</button>
+    </form>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("regForm");
+
+    function showError(id, text) {
+      document.getElementById(id + "Error").textContent = text;
+      return text === "";
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = form.elements["name"].value.trim();
+      const email = form.elements["email"].value.trim();
+      const phone = form.elements["phone"].value.trim();
+      const chosen = form.elements["event"].value;
+
+      let valid = true;
+      valid &= showError("name", name.length >= 3 ? "" : "Name must have at least 3 letters.");
+      valid &= showError("email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Enter a valid email address.");
+      valid &= showError("phone", /^[6-9]\d{9}$/.test(phone) ? "" : "Enter a valid 10-digit mobile number.");
+      valid &= showError("event", chosen ? "" : "Please choose an event.");
+      if (!valid) return;
+
+      const msg = document.getElementById("message");
+      msg.className = "ok";
+      msg.textContent = "Thank you, " + name + "! You are registered for " + chosen + ".";
+      form.reset();
+    });
+  </script>
+</body>
+</html>

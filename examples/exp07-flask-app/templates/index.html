@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest 2026 - Registration</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f2f5fa; padding: 24px; }
+    .card { max-width: 480px; margin: auto; background: #fff; padding: 24px; border-radius: 10px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 18px; width: 100%; padding: 10px; background: #1f5fd1; color: #fff; border: 0; }
+    #message { margin-top: 14px; font-weight: bold; }
+    small { color: #888; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>TechFest 2026 Registration</h1>
+    <form id="regForm">
+      <label for="name">Full Name</label><input id="name" name="name">
+      <label for="email">Email</label><input id="email" name="email">
+      <label for="phone">Mobile Number</label><input id="phone" name="phone">
+      <label for="event">Event</label>
+      <select id="event" name="event">
+        <option value="">-- Select an event --</option>
+        {% for e in events %}<option>{{ e }}</option>{% endfor %}
+      </select>
+      <button type="submit" id="submitBtn">Register</button>
+    </form>
+    <p id="message"></p>
+    <small>Version {{ version }}</small>
+  </div>
+  <script>
+    document.getElementById("regForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(e.target));
+      const res = await fetch("/register", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      const msg = document.getElementById("message");
+      msg.style.color = data.ok ? "green" : "crimson";
+      msg.textContent = data.ok ? data.message : data.errors.join(" ");
+      if (data.ok) e.target.reset();
+    });
+  </script>
+</body>
+</html>

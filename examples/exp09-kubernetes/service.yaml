@@ -1,0 +1,13 @@
+# Exercise 9 - NodePort Service that exposes the app outside the cluster
+apiVersion: v1
+kind: Service
+metadata:
+  name: techfest-service
+spec:
+  type: NodePort
+  selector:
+    app: techfest
+  ports:
+    - port: 80          # port inside the cluster
+      targetPort: 5000  # container port
+      nodePort: 30080   # port on the Minikube node (30000-32767)

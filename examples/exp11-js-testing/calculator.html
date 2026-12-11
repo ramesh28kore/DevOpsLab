@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; }
+    input, select, button { padding: 8px; font-size: 16px; margin: 4px; }
+    #result { font-size: 20px; font-weight: bold; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Simple Calculator</h1>
+  <input type="number" id="a" placeholder="First number">
+  <select id="op">
+    <option value="+">+</option>
+    <option value="-">-</option>
+    <option value="*">*</option>
+    <option value="/">/</option>
+  </select>
+  <input type="number" id="b" placeholder="Second number">
+  <button id="calc">Calculate</button>
+  <div id="result"></div>
+
+  <script>
+    function calculate(a, b, op) {
+      if (op === "+") return a + b;
+      if (op === "-") return a - b;
+      if (op === "*") return a * b;
+      if (op === "/") return b === 0 ? "Cannot divide by zero" : a / b;
+    }
+    document.getElementById("calc").addEventListener("click", function () {
+      const aText = document.getElementById("a").value;
+      const bText = document.getElementById("b").value;
+      const out = document.getElementById("result");
+      if (aText === "" || bText === "") {
+        out.textContent = "Please enter both numbers";
+        return;
+      }
+      const value = calculate(Number(aText), Number(bText), document.getElementById("op").value);
+      out.textContent = "Result: " + value;
+    });
+  </script>
+</body>
+</html>

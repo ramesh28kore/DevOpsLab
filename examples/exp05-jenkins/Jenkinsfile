@@ -1,0 +1,59 @@
+// Exercise 5 - Declarative CI/CD pipeline for the TechFest registration app
+pipeline {
+    agent any
+
+    environment {
+        APP_DIR   = 'examples/exp07-flask-app'
+        IMAGE     = 'techfest-app'
+        TAG       = "${env.BUILD_NUMBER}"
+    }
+
+    triggers {
+        pollSCM('H/5 * * * *')      // check GitHub every 5 minutes (or use a webhook)
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/<your-user>/DevOpsLab.git'
+            }
+        }
+        stage('Build') {
+            steps {
+                dir(env.APP_DIR) {
+                    sh 'python3 -m venv venv'
+                    sh '. venv/bin/activate && pip install -r requirements-dev.txt'
+                }
+            }
+        }
+        stage('Test') {
+            steps {
+                dir(env.APP_DIR) {
+                    sh '. venv/bin/activate && pytest -v --junitxml=test-results.xml'
+                }
+            }
+            post {
+                always { junit "${env.APP_DIR}/test-results.xml" }
+            }
+        }
+        stage('Docker Image') {
+            steps {
+                dir(env.APP_DIR) {
+                    sh 'docker build -t $IMAGE:$TAG -t $IMAGE:latest .'
+                }
+            }
+        }
+        stage('Deploy') {
+            steps {
+                sh 'docker rm -f techfest || true'
+                sh 'docker run -d --name techfest -p 5000:5000 $IMAGE:$TAG'
+                sh 'sleep 5 && curl -fs http://localhost:5000/health'
+            }
+        }
+    }
+
+    post {
+        success { echo "Build ${env.BUILD_NUMBER} deployed: http://localhost:5000" }
+        failure { echo 'Pipeline failed - check the stage logs above.' }
+    }
+}
