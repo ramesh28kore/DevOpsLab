@@ -32,6 +32,8 @@ python3 build.py      # regenerates index.html
 ```
 
 Edit the text in `build.py` or the code in `examples/`, run the command, commit and push.
+The Vision, Mission, PEOs, POs and PSOs (`STATEMENTS` in `build.py`) are those of Criterion 1 of the NBA site
+(department document "AVIH Vision and Mission", B.Tech CSE, and the 11 POs of NBA); change them only together.
 Vercel redeploys automatically on every push to `main`.
 
 ## Run the sample app

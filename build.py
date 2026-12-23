@@ -34,6 +34,146 @@ def steps(items):
     return '<ol class="steps">' + "".join(f"<li>{i}</li>" for i in items) + "</ol>"
 
 
+# ---------------------------------------------------------------- Criterion 1 statements
+# Vision, Mission, PEOs and PSOs of the institute and of the B.Tech CSE programme, as in the department
+# document "AVIH Vision and Mission" (17-12-2026, unchanged on 23-12-2026), and the 11 POs of NBA (GAPC V4.0).
+# Keep this the same as Criterion 1 of the NBA site.
+STATEMENTS = {
+ "institute_vision": "To develop highly competent, innovative, and socially responsible professionals with ethical values and a commitment to excellence.",
+ "institute_mission": [
+  "To impart quality technical education through effective teaching–learning practices, outcome-based education, and experiential learning.",
+  "To enhance students' technical competencies, critical thinking, problem-solving, research, and innovation skills through industry-oriented and interdisciplinary learning.",
+  "To promote professional ethics, human values, leadership qualities, entrepreneurship, and social responsibility among students.",
+  "To foster a culture of research, innovation, lifelong learning, and industry–institute collaboration for sustainable development and societal advancement."
+ ],
+ "dept_vision": "To develop highly competent, innovative, industry-ready, and research-oriented computing professionals with strong ethical values, leadership qualities, and a commitment to technological excellence and societal advancement.",
+ "dept_mission": [
+  "To impart quality education in Computer Science and Engineering through an outcome-based curriculum, effective teaching–learning practices, and emerging technologies to develop highly competent professionals.",
+  "To enhance students' technical skills, computational thinking, problem-solving abilities, and industry-oriented competencies to prepare them for evolving technological challenges and professional careers.",
+  "To promote research, innovation, creativity, and interdisciplinary learning through advanced projects, industry collaboration, and continuous engagement with emerging technologies.",
+  "To promote professional ethics, human values, leadership qualities, and social responsibility while fostering lifelong learning and technological excellence for societal advancement."
+ ],
+ "peos": [
+  [
+   "PEO1",
+   "Technical Competency",
+   "Graduates will establish successful professional careers by applying fundamental and advanced knowledge of Computer Science and Engineering, emerging technologies, and problem-solving skills."
+  ],
+  [
+   "PEO2",
+   "Industry Readiness",
+   "Graduates will demonstrate professional competence, adaptability, teamwork, and effective communication to meet evolving industry requirements and technological challenges."
+  ],
+  [
+   "PEO3",
+   "Research and Innovation",
+   "Graduates will pursue research, innovation, entrepreneurship, and lifelong learning to develop creative and sustainable solutions to real-world problems."
+  ],
+  [
+   "PEO4",
+   "Ethics and Leadership",
+   "Graduates will demonstrate professional ethics, human values, leadership qualities, and social responsibility while contributing to technological excellence and societal development."
+  ]
+ ],
+ "pos": [
+  [
+   "PO1",
+   "Engineering Knowledge",
+   "Apply knowledge of mathematics, natural science, computing, engineering fundamentals and an engineering specialization as specified in WK1 to WK4 respectively to develop to the solution of complex engineering problems."
+  ],
+  [
+   "PO2",
+   "Problem Analysis",
+   "Identify, formulate, review research literature and analyze complex engineering problems reaching substantiated conclusions with consideration for sustainable development. (WK1 to WK4)"
+  ],
+  [
+   "PO3",
+   "Design/Development of Solutions",
+   "Design creative solutions for complex engineering problems and design/develop systems/components/processes to meet identified needs with consideration for the public health and safety, whole-life cost, net zero carbon, culture, society and environment as required. (WK5)"
+  ],
+  [
+   "PO4",
+   "Conduct Investigations of Complex Problems",
+   "Conduct investigations of complex engineering problems using research-based knowledge including design of experiments, modelling, analysis & interpretation of data to provide valid conclusions. (WK8)."
+  ],
+  [
+   "PO5",
+   "Engineering Tool Usage",
+   "Create, select and apply appropriate techniques, resources and modern engineering & IT tools, including prediction and modelling recognizing their limitations to solve complex engineering problems. (WK2 and WK6)."
+  ],
+  [
+   "PO6",
+   "The Engineer and The World",
+   "Analyze and evaluate societal and environmental aspects while solving complex engineering problems for its impact on sustainability with reference to economy, health, safety, legal framework, culture and environment. (WK1, WK5, and WK7)."
+  ],
+  [
+   "PO7",
+   "Ethics",
+   "Apply ethical principles and commit to professional ethics, human values, diversity and inclusion; adhere to national & international laws. (WK9)."
+  ],
+  [
+   "PO8",
+   "Individual and Collaborative Team work",
+   "Function effectively as an individual, and as a member or leader in diverse/multi-disciplinary teams."
+  ],
+  [
+   "PO9",
+   "Communication",
+   "Communicate effectively and inclusively within the engineering community and society at large, such as being able to comprehend and write effective reports and design documentation, make effective presentations considering cultural, language, and learning differences."
+  ],
+  [
+   "PO10",
+   "Project Management and Finance",
+   "Apply knowledge and understanding of engineering management principles and economic decision-making and apply these to one’s own work, as a member and leader in a team, and to manage projects and in multidisciplinary environments."
+  ],
+  [
+   "PO11",
+   "Life-Long Learning",
+   "Recognize the need for, and have the preparation and ability for i) independent and life-long learning ii) adaptability to new and emerging technologies and iii) critical thinking in the broadest context of technological change. (WK8)"
+  ]
+ ],
+ "psos": [
+  [
+   "PSO1",
+   "Computing and Software Development",
+   "Apply programming, algorithms, data structures, database management, and software engineering principles to design, develop, and implement efficient, scalable, and industry-oriented computing solutions."
+  ],
+  [
+   "PSO2",
+   "Emerging Technologies and Intelligent Solutions",
+   "Integrate emerging technologies, including Artificial Intelligence, Machine Learning, Cloud Computing, and Data Analytics, to develop innovative, research-driven solutions for real-world problems with due consideration to ethical and societal requirements."
+  ]
+ ]
+}
+
+
+def statements():
+    s = STATEMENTS
+    ol = lambda xs: "<ol>" + "".join(f"<li>{escape(x)}</li>" for x in xs) + "</ol>"
+    def rows(head, items):
+        r = "".join(f'<tr><td><b>{escape(c)}</b></td><td><b>{escape(t)}:</b> {escape(x)}</td></tr>' for c, t, x in items)
+        return f'<div class="table-wrap"><table><tr><th>{head}</th><th>Statement</th></tr>{r}</table></div>'
+    return f"""
+<section class="block" id="vmpeo">
+<h2>Vision and Mission</h2>
+<h4>Vision of the Institute</h4>
+<p>{escape(s["institute_vision"])}</p>
+<h4>Mission of the Institute</h4>
+{ol(s["institute_mission"])}
+<h4>Vision of the Department of CSE</h4>
+<p>{escape(s["dept_vision"])}</p>
+<h4>Mission of the Department of CSE</h4>
+{ol(s["dept_mission"])}
+<h2>Program Educational Objectives (PEOs)</h2>
+{rows("PEO", s["peos"])}
+<h2>Program Outcomes (POs)</h2>
+{rows("PO", s["pos"])}
+<h2>Program Specific Outcomes (PSOs)</h2>
+{rows("PSO", s["psos"])}
+</section>
+"""
+
+
 EXPERIMENTS = []
 
 
@@ -859,6 +999,7 @@ def nav():
 <div class="group">Course</div>
 <ul>
 <li><a href="#about"><span class="num">&bull;</span><span>About this manual</span></a></li>
+<li><a href="#vmpeo"><span class="num">&bull;</span><span>Vision, mission, PEOs, POs, PSOs</span></a></li>
 <li><a href="#outcomes"><span class="num">&bull;</span><span>Objectives and outcomes</span></a></li>
 <li><a href="#index"><span class="num">&bull;</span><span>List of experiments</span></a></li>
 <li><a href="#setup"><span class="num">&bull;</span><span>Lab setup</span></a></li>
@@ -926,6 +1067,7 @@ PAGE = f"""<!DOCTYPE html>
   </div>
 </div>
 
+{statements()}
 <section class="block" id="outcomes">
 <h2>Course objectives</h2>
 <ol>
